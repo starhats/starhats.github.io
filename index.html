@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Hats Club - Registro Mayoristas</title>
+    
+    <!-- Carga de Tailwind CSS (CDN para asegurar funcionamiento) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ===============================================
+           WORLD-CLASS PREMIUM DESIGN SYSTEM
+           Adaptado para Mayoristas
+           =============================================== */
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            33% { transform: translateY(-8px) translateX(4px); }
+            66% { transform: translateY(-4px) translateX(-4px); }
+        }
+
+        @keyframes goldPulse {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.25; }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #000000;
+            color: #f3f4f6;
+            animation: fadeIn 1s ease-out;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Patrón de puntos dorados de fondo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 2px 2px, #D4AF37 1.5px, transparent 0);
+            background-size: 24px 24px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 12s ease-in-out infinite, goldPulse 8s ease-in-out infinite;
+        }
+
+        /* Contenedor Principal - Premium Card */
+        .form-container {
+            background: linear-gradient(145deg, rgba(26, 26, 26, 0.95) 0%, rgba(10, 10, 10, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 60px rgba(212, 175, 55, 0.15),
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+            animation: shimmer 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .form-container > * { position: relative; z-index: 1; }
+
+        /* Inputs Premium */
+        .form-input {
+            background-color: rgba(5, 5, 5, 0.8);
+            border: 1.5px solid rgba(68, 68, 68, 0.6);
+            color: #f3f4f6;
+            border-radius: 10px;
+            padding: 14px 16px;
+            width: 100%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .form-input:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            background-color: rgba(10, 10, 10, 0.9);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            background-color: rgba(15, 15, 15, 0.95);
+            box-shadow: 
+                0 0 0 4px rgba(212, 175, 55, 0.15),
+                0 8px 24px rgba(212, 175, 55, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Botón Submit - Gold Gradient */
+        .submit-button {
+            background: linear-gradient(135deg, #D4AF37 0%, #E6C96C 50%, #D4AF37 100%);
+            background-size: 200% 100%;
+            color: #0a0a0a;
+            font-weight: 800;
+            padding: 16px 24px;
+            border-radius: 12px;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 14px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        .submit-button:hover {
+            background-position: 100% 0;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+            transform: translateY(-3px) scale(1.02);
+        }
+        
+        .submit-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Spinner de carga */
+        .loading-spinner {
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-top: 3px solid #000;
+            border-radius: 50%;
+            width: 24px; height: 24px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Títulos */
+        .section-title {
+            position: relative;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, #D4AF37, transparent);
+            border-radius: 2px;
+        }
+
+        /* Modal Backdrop */
+        .modal-backdrop {
+            backdrop-filter: blur(12px);
+            background-color: rgba(0, 0, 0, 0.85);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Grid responsive */
+        .grid-premium {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        
+        /* Divisor */
+        .premium-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            margin: 32px 0;
+        }
+        
+        /* Textarea resize fix style */
+        textarea { resize: vertical; min-height: 100px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="min-h-screen w-full px-4 py-8 md:py-12">
+        
+        <!-- Header con Logo -->
+        <header class="max-w-md mx-auto mb-10 text-center animate-on-scroll">
+            <!-- Logo actualizado recuperado del archivo original -->
+            <img src="https://i.imgur.com/Rkx03XV.png" alt="Star Hats Club Logo" class="w-48 h-auto mx-auto mb-4" onerror="this.onerror=null; this.src='https://placehold.co/200x200/000000/D4AF37?text=Star+Hats+Club';">
+            <h1 class="text-2xl font-bold text-white tracking-wider uppercase" style="color: #D4AF37; text-shadow: 0 0 20px rgba(212,175,55,0.5);">Registro Mayoristas</h1>
+        </header>
+
+        <!-- Contenedor Principal -->
+        <main class="max-w-2xl mx-auto p-6 sm:p-8 md:p-10 form-container animate-on-scroll" style="animation-delay: 0.2s;">
+            
+            <form id="form-mayorista" class="space-y-6">
+                <!-- Sección 1: Datos de Contacto -->
+                <h2 class="text-2xl font-bold text-white section-title">1. Información de Contacto</h2>
+                
+                <div class="space-y-4">
+                    <!-- Nombre -->
+                    <div>
+                        <label for="nombre" class="block text-sm font-medium text-gray-300 mb-2">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Tu nombre o el de tu negocio" required>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div>
+                        <label for="instagram" class="block text-sm font-medium text-gray-300 mb-2">Usuario de Instagram / Redes *</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-3.5 text-gray-500">@</span>
+                            <input type="text" id="instagram" name="instagram" class="form-input" style="padding-left: 35px;" placeholder="usuario_redes" required>
+                        </div>
+                    </div>
+
+                    <!-- Teléfono -->
+                    <div>
+                        <label for="telefono" class="block text-sm font-medium text-gray-300 mb-2">Número Telefónico (WhatsApp) *</label>
+                        <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="Ej. 33 1234 5678" required>
+                    </div>
+                </div>
+
+                <div class="premium-divider"></div>
+
+                <!-- Sección 2: Datos de Distribución -->
+                <h2 class="text-2xl font-bold text-white section-title">2. Detalles de Distribución</h2>
+
+                <div class="space-y-4">
+                    <!-- Lugar de Distribución -->
+                    <div>
+                        <label for="lugar" class="block text-sm font-medium text-gray-300 mb-2">Lugar de Distribución *</label>
+                        <input type="text" id="lugar" name="lugar" class="form-input" placeholder="Ciudad, Estado o Zona donde vendes" required>
+                    </div>
+
+                    <!-- Número de piezas -->
+                    <div>
+                        <label for="piezas" class="block text-sm font-medium text-gray-300 mb-2">Número de piezas aproximadas *</label>
+                        <input type="number" id="piezas" name="piezas" class="form-input" placeholder="Ej. 50" min="10" required>
+                        <p class="text-xs text-gray-500 mt-2">Mínimo para mayoreo: 10 piezas (ejemplo).</p>
+                    </div>
+
+                    <!-- Comentarios -->
+                    <div>
+                        <label for="comentarios" class="block text-sm font-medium text-gray-300 mb-2">Comentario Extra</label>
+                        <textarea id="comentarios" name="comentarios" class="form-input" rows="4" placeholder="¿Tienes alguna duda específica o requerimiento especial?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Mensaje de Error -->
+                <div id="error-message" class="text-red-400 text-sm font-medium bg-red-500/10 p-4 rounded-lg border border-red-500/20" style="display: none;"></div>
+
+                <!-- Botón de Envío -->
+                <button type="submit" class="submit-button mt-8">
+                    <span class="button-text inline-flex items-center">
+                        Enviar Solicitud
+                        <i data-lucide="send" class="w-5 h-5 ml-2"></i>
+                    </span>
+                    <div class="loading-spinner"></div>
+                </button>
+
+            </form>
+        </main>
+        
+        <p class="text-center text-gray-600 text-xs mt-8">Star Hats Club &copy; 2024</p>
+    </div>
+
+    <!-- Modal de Éxito -->
+    <div id="success-modal" class="fixed inset-0 modal-backdrop flex items-center justify-center p-4" style="display: none; z-index: 50;">
+        <div class="form-container w-full max-w-md p-8 text-center animate-on-scroll">
+            <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6" style="box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);">
+                <i data-lucide="check" class="text-black w-10 h-10"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">¡Información Recibida!</h3>
+            <p class="text-gray-300 mb-6">Gracias por tu interés en ser mayorista. Hemos recibido tus datos correctamente.</p>
+            <div class="bg-white/5 p-4 rounded-lg text-sm text-gray-400 mb-6 border border-white/10">
+                Nuestro equipo de ventas te contactará vía WhatsApp al número proporcionado en breve.
+            </div>
+            <button id="close-modal-btn" class="submit-button w-full">Entendido</button>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Configuración
+        // URL base asumiendo el mismo servidor que el archivo anterior + el ID que proporcionaste
+        const WEBHOOK_URL = "https://n8n.srv840532.hstgr.cloud/webhook/7272b531-de86-4385-b27f-ed3017e4113e";
+        
+        const form = document.getElementById('form-mayorista');
+        const submitBtn = form.querySelector('.submit-button');
+        const errorMsg = document.getElementById('error-message');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        // Función para cambiar estado del botón
+        function setLoading(isLoading) {
+            const textSpan = submitBtn.querySelector('.button-text');
+            const spinner = submitBtn.querySelector('.loading-spinner');
+            
+            if (isLoading) {
+                submitBtn.disabled = true;
+                textSpan.style.display = 'none';
+                spinner.style.display = 'block';
+            } else {
+                submitBtn.disabled = false;
+                textSpan.style.display = 'inline-flex';
+                spinner.style.display = 'none';
+            }
+        }
+
+        // Manejo del envío
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMsg.style.display = 'none';
+            setLoading(true);
+
+            // Recolección de datos
+            const formData = new FormData();
+            formData.append('nombre', document.getElementById('nombre').value);
+            formData.append('usuario_redes', document.getElementById('instagram').value);
+            formData.append('telefono', document.getElementById('telefono').value);
+            formData.append('lugar_distribucion', document.getElementById('lugar').value);
+            formData.append('numero_piezas', document.getElementById('piezas').value);
+            formData.append('comentario', document.getElementById('comentarios').value);
+            formData.append('fecha_registro', new Date().toISOString());
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    // Éxito
+                    successModal.style.display = 'flex';
+                    form.reset();
+                } else {
+                    throw new Error('Error en el servidor');
+                }
+            } catch (error) {
+                console.error(error);
+                errorMsg.textContent = "Hubo un error al enviar tus datos. Por favor intenta de nuevo o contáctanos directamente.";
+                errorMsg.style.display = 'block';
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Cerrar Modal
+        closeModalBtn.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
